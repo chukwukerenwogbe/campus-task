@@ -1,0 +1,67 @@
+/* General website styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #243447;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigation bar */
+.navbar {
+    background-color: #142d4e !important;
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    font-size: 26px;
+}
+
+.nav-link {
+    margin-left: 12px;
+}
+
+/* Page headings */
+h1, h2, h3, h4 {
+    color: #142d4e;
+}
+
+/* Assignment cards */
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+/* Primary buttons */
+.btn-primary {
+    background-color: #087f8c;
+    border-color: #087f8c;
+}
+
+.btn-primary:hover {
+    background-color: #06636d;
+    border-color: #06636d;
+}
+
+/* Form fields */
+.form-control, .form-select {
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.form-label {
+    font-weight: bold;
+}
+
+/* Website footer */
+footer {
+    background-color: #142d4e !important;
+    margin-top: auto !important;
+}

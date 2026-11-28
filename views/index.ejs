@@ -13,8 +13,19 @@
         View Assignments
     </a>
 
-    <a href="/assignments/add" class="btn btn-outline-primary btn-lg">
+    <% if (user) { %>
+
+    <a href="/assignments/add" class="btn btn-primary">
         Add Assignment
+    </a>
+
+<% } else { %>
+
+    <a href="/auth/login" class="btn btn-primary">
+        Login to Add Assignment
+    </a>
+
+<% } %>
     </a>
 
     <!-- Website features -->

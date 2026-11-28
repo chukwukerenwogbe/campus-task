@@ -1,6 +1,14 @@
 const express = require('express');
 const router = express.Router();
 const Assignment = require('../models/assignment');
+// Check if the user is logged in
+function requireLogin(req, res, next) {
+    if (req.isAuthenticated()) {
+        return next();
+    }
+
+    res.redirect('/auth/login');
+}
 
 // Display all assignments
 router.get('/', async function(req, res, next) {
@@ -16,7 +24,7 @@ router.get('/', async function(req, res, next) {
     }
 });
 // Delete an assignment from MongoDB
-router.post('/delete/:id', async function(req, res, next) {
+router.post('/delete/:id', requireLogin, async function(req, res, next) {
     try {
         await Assignment.findByIdAndDelete(req.params.id);
 
@@ -28,7 +36,7 @@ router.post('/delete/:id', async function(req, res, next) {
 
 module.exports = router;
 // Display the edit assignment form
-router.get('/edit/:id', async function(req, res, next) {
+router.get('/edit/:id', requireLogin, async function(req, res, next) {
     try {
         const assignment = await Assignment.findById(req.params.id);
 
@@ -46,7 +54,7 @@ router.get('/edit/:id', async function(req, res, next) {
 });
 
 // Update an existing assignment
-router.post('/edit/:id', async function(req, res, next) {
+router.post('/edit/:id', requireLogin, async function(req, res, next) {
     try {
         await Assignment.findByIdAndUpdate(req.params.id, {
             title: req.body.title,
@@ -63,14 +71,14 @@ router.post('/edit/:id', async function(req, res, next) {
     }
 });
 // Display the add assignment form
-router.get('/add', function(req, res) {
+router.get('/add', requireLogin, function(req, res) {
     res.render('add-assignment', {
         title: 'Add Assignment'
     });
 });
 
 // Save a new assignment to MongoDB
-router.post('/add', async function(req, res, next) {
+router.post('/add', requireLogin, async function(req, res, next) {
     try {
         await Assignment.create({
             title: req.body.title,

@@ -8,9 +8,19 @@
             <p class="text-muted">View and manage your school assignments.</p>
         </div>
 
-        <a href="/assignments/add" class="btn btn-primary">
-            + Add Assignment
-        </a>
+        <% if (user) { %>
+
+    <a href="/assignments/add" class="btn btn-primary">
+        + Add Assignment
+    </a>
+
+<% } else { %>
+
+    <a href="/auth/login" class="btn btn-primary">
+        Login to Add Assignment
+    </a>
+
+<% } %>
     </div>
 
     <!-- Assignment summary -->
@@ -85,6 +95,7 @@
                             <p><%= assignment.description %></p>
 
                             <!-- Edit and delete buttons -->
+                             <% if (user) { %>
                             <div class="d-flex gap-2">
 
                                 <a href="/assignments/edit/<%= assignment._id %>"
@@ -103,6 +114,7 @@
                                 </form>
 
                             </div>
+                        <% } %>
 
                         </div>
                     </div>
